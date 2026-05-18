@@ -1,0 +1,21 @@
+modules:
+  webtrigger:
+    - key: github-webhook
+      function: handleGithubWebhook
+      response:
+        type: dynamic
+  function:
+    - key: handleGithubWebhook
+      handler: index.run
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:issue:jira
+    - write:comment:jira
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/23b7fb1f-9d98-4330-8423-653dc1a5fdb2
